@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Barbearia Ct CORTES — cortes de precisão, barba na navalha e agendamento online.">
+<title>Ct CORTES — Barbearia</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b0a08'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' fill='%23c9a227' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Barlow+Condensed:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #0b0a08;
+    --charcoal: #171512;
+    --panel: #1d1a15;
+    --gold: #c9a227;
+    --gold-bright: #e6c34a;
+    --gold-dim: #8a6f1f;
+    --ivory: #f1e9d2;
+    --ivory-dim: #a89f8a;
+    --line: rgba(201,162,39,0.25);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--ivory);
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold); color:var(--black);}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  section{position:relative;}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 32px;}
+  button{font:inherit; cursor:pointer; background:none; border:none; color:inherit;}
+  input, select, textarea{font:inherit;}
+
+  h1,h2,h3, .display{
+    font-family:'Marcellus', serif;
+    letter-spacing:0.02em;
+    color:var(--ivory);
+    font-weight:400;
+  }
+
+  .eyebrow{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:600;
+    letter-spacing:0.42em;
+    text-transform:uppercase;
+    font-size:13px;
+    color:var(--gold);
+  }
+
+  /* ---------- scroll progress bar ---------- */
+  .progress-bar{
+    position:fixed; top:0; left:0; height:2px;
+    background:linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
+    z-index:1001;
+    width:0%;
+  }
+
+  /* ---------- signature stripe divider (animated barber pole) ---------- */
+  .stripe-rule{
+    height:7px;
+    width:100%;
+    background:repeating-linear-gradient(
+      -45deg,
+      var(--gold) 0px, var(--gold) 10px,
+      transparent 10px, transparent 20px,
+      var(--black) 20px, var(--black) 30px,
+      transparent 30px, transparent 40px
+    );
+    background-size:56.6px 56.6px;
+    animation:marchStripes 1.8s linear infinite;
+  }
+  @keyframes marchStripes{ from{background-position:0 0;} to{background-position:56.6px 0;} }
+
+  /* ---------- announcement marquee ---------- */
+  .marquee{
+    background:var(--black);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:13px 0;
+  }
+  .marquee-track{
+    display:inline-flex;
+    animation:scrollMarquee 26s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:600;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-size:14px;
+    color:var(--ivory-dim);
+    padding:0 22px;
+    display:inline-flex;
+    align-items:center;
+    gap:22px;
+  }
+  .marquee-track span em{color:var(--gold); font-style:normal;}
+  @keyframes scrollMarquee{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(11,10,8,0.7);
+    border-bottom:1px solid transparent;
+    transition:background .3s ease, border-color .3s ease;
+  }
+  header.scrolled{
+    background:rgba(11,10,8,0.96);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px;
+    max-width:1140px; margin:0 auto;
+    transition:padding .3s ease;
+  }
+  header.scrolled .nav{padding:13px 32px;}
+  .logo{
+    font-family:'Marcellus', serif;
+    font-size:22px;
+    letter-spacing:0.08em;
+    color:var(--ivory);
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .mark{
+    width:30px; height:30px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold);
+    font-size:15px;
+    flex-shrink:0;
+  }
+  .logo span{color:var(--gold);}
+  .navlinks{
+    display:flex; gap:36px;
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:500;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    font-size:14px;
+  }
+  .navlinks a{color:var(--ivory-dim); transition:color .25s; position:relative;}
+  .navlinks a::after{
+    content:"";
+    position:absolute; left:0; bottom:-6px;
+    width:0; height:1px;
+    background:var(--gold);
+    transition:width .3s ease;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--gold-bright);}
+  .navlinks a:hover::after{width:100%;}
+  .nav-right{display:flex; align-items:center; gap:22px;}
+  .nav-cta{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-size:13px;
+    border:1px solid var(--gold);
+    color:var(--gold);
+    padding:9px 20px;
+    transition:background .25s, color .25s;
+  }
+  .nav-cta:hover, .nav-cta:focus-visible{background:var(--gold); color:var(--black);}
+
+  .burger{
+    display:none;
+    width:26px; height:19px;
+    position:relative;
+    flex-direction:column;
+    justify-content:space-between;
+    z-index:210;
+  }
+  .burger span{
+    display:block; height:1.5px; width:100%;
+    background:var(--ivory);
+    transition:transform .3s ease, opacity .3s ease, background .3s ease;
+  }
+  .burger.open span:nth-child(1){transform:translateY(8.5px) rotate(45deg); background:var(--gold);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg); background:var(--gold);}
+
+  .mobile-nav{
+    position:fixed; inset:0;
+    background:rgba(11,10,8,0.98);
+    z-index:200;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:34px;
+    opacity:0; pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .mobile-nav.open{opacity:1; pointer-events:auto;}
+  .mobile-nav a{
+    font-family:'Marcellus', serif;
+    font-size:30px;
+    color:var(--ivory);
+    transition:color .3s ease;
+  }
+  .mobile-nav a:hover{color:var(--gold);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; align-items:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image:linear-gradient(180deg, rgba(11,10,8,0.88) 0%, rgba(11,10,8,0.75) 45%, var(--black) 100%), url('https://images.unsplash.com/photo-1758812818698-6ecd792a87da?fm=jpg&q=55&w=1200&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center 30%;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(201,162,39,0.035) 0px, rgba(201,162,39,0.035) 1px, transparent 1px, transparent 64px);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,162,39,0.12), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:60px;
+    align-items:center;
+    width:100%;
+    position:relative; z-index:2;
+    padding-top:88px;
+  }
+  .hero-eyebrow{
+    opacity:0;
+    animation:riseIn .8s .1s ease forwards;
+    display:flex; align-items:center; gap:14px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:34px; height:1px;
+    background:var(--gold);
+  }
+  .hero h1{
+    font-size:clamp(48px, 7vw, 92px);
+    line-height:0.98;
+    margin:22px 0 24px;
+    opacity:0;
+    animation:riseIn .9s .28s ease forwards;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--gold);
+    display:block;
+  }
+  .hero p.lede{
+    font-size:22px;
+    color:var(--ivory-dim);
+    max-width:460px;
+    margin-bottom:36px;
+    opacity:0;
+    animation:riseIn .9s .46s ease forwards;
+  }
+  .hero-ctas{
+    display:flex; gap:18px; flex-wrap:wrap;
+    opacity:0;
+    animation:riseIn .9s .62s ease forwards;
+  }
+  .btn-primary, .btn-ghost{
+    font-family:'Barlow Condensed', sans-serif;
+    font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-size:15px;
+    padding:16px 30px;
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    transition:background .25s, color .25s, transform .25s, box-shadow .25s;
+    border:none;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--black);
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{background:var(--gold-bright); transform:translateY(-2px);}
+  .btn-ghost{
+    border:1px solid rgba(241,233,210,0.35);
+    color:var(--ivory);
+    background:none;
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{border-color:var(--gold); color:var(--gold-bright);}
+
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(22px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  /* razor signature visual */
+  .razor-wrap{
+    position:relative;
+    height:520px;
+    opacity:0;
+    animation:riseIn 1s .4s ease forwards;
+  }
+  .razor-wrap svg{width:100%; height:100%;}
+  .razor-line{
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    animation:drawRazor 2.4s .8s cubic-bezier(.65,0,.35,1) forwards;
+  }
+  @keyframes drawRazor{ to{stroke-dashoffset:0;} }
+  .razor-glint{
+    opacity:0;
+    animation:glint 2.6s 2.4s ease-in-out infinite;
+  }
+  @keyframes glint{
+    0%,100%{opacity:0;}
+    50%{opacity:0.85;}
+  }
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%;
+    transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    z-index:3;
+    opacity:0;
+    animation:riseIn 1s 1.1s ease forwards;
+  }
+  .scroll-cue span{
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:11px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--ivory-dim);
+  }
+  .scroll-cue .line{
+    width:1px; height:36px;
+    background:linear-gradient(180deg, var(--gold), transparent);
+    position:relative;
+    overflow:hidden;
+  }
+  .scroll-cue .line::after{
+    content:"";
+    position:absolute; top:-100%; left:0; width:100%; height:100%;
+    background:var(--gold-bright);
+    animation:cueDrop 1.8s ease-in-out infinite;
+  }
+  @keyframes cueDrop{ 0%{top:-100%;} 60%{top:100%;} 100%{top:100%;} }
+
+  /* ---------- section shared ---------- */
+  .section{padding:130px 0;}
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 64px;
+  }
+  .section-head h2{
+    font-size:clamp(32px,4vw,48px);
+    margin-top:14px;
+  }
+  .section-head p{
+    color:var(--ivory-dim);
+    margin-top:16px;
+    font-size:19px;
+  }
+
+  /* ---------- diagonal edge cut divider ---------- */
+  .edge-cut{position:relative; height:64px; overflow:hidden;}
+  .edge-cut.to-charcoal{background:var(--black);}
+  .edge-cut.to-charcoal::before{content:""; position:absolute; inset:0; background:var(--charcoal); clip-path:polygon(0 100%, 100% 0, 100% 100%);}
+  .edge-cut.to-black{background:var(--charcoal);}
+  .edge-cut.to-black::before{content:""; position:absolute; inset:0; background:var(--black); clip-path:polygon(0 0, 100% 100%, 0 100%);}
+
+  /* ---------- servicos (menu elegante) ---------- */
+  .servicos{background:var(--charcoal);}
+  .menu-list{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    column-gap:64px;
+  }
+  .menu-item{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+    transition:padding-left .3s ease;
+  }
+  .menu-item:hover{padding-left:8px;}
+  .menu-item:nth-last-child(-n+2){border-bottom:none;}
+  .menu-icon{
+    flex-shrink:0;
+    width:32px; height:32px;
+    margin-top:5px;
+    color:var(--gold);
+    transition:transform .3s ease, color .3s ease;
+  }
+  .menu-item:hover .menu-icon{color:var(--gold-bright); transform:scale(1.1) rotate(-4deg);}
+  .menu-icon svg{width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round;}
+  .menu-body{flex:1; min-width:0;}
+  .menu-top{display:flex; align-items:baseline; gap:12px;}
+  .menu-top h3{
+    font-family:'Marcellus', serif;
+    font-size:23px;
+    color:var(--ivory);
+    white-space:nowrap;
+    transition:color .3s ease;
+  }
+  .menu-item:hover .menu-top h3{color:var(--gold-bright);}
+  .leader{flex:1; border-bottom:1.5px dotted var(--gold-dim); height:0; margin-bottom:7px; opacity:0.6;}
+  .menu-price{font-family:'Marcellus', serif; font-size:21px; color:var(--gold); white-space:nowrap;}
+  .menu-desc{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    color:var(--ivory-dim);
+    font-size:17px;
+    margin-top:7px;
+    max-width:36ch;
+  }
+  .menu-featured{
+    grid-column:1 / -1;
+    background:linear-gradient(90deg, rgba(201,162,39,0.09), transparent 70%);
+    border:1px solid var(--line);
+    padding:22px 26px !important;
+    margin-top:8px;
+  }
+  .menu-featured .tag{
+    font-family:'Barlow Condensed', sans-serif;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold-dim);
+    padding:2px 9px;
+    border-radius:20px;
+    white-space:nowrap;
+  }
+
+  /* ---------- sobre ---------- */
+  .sobre .wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;}
+  .sobre-frame{position:relative; aspect-ratio:4/5; overflow:hidden; border:1px solid var(--line);}
+  .sobre-frame img{width:100%; height:100%; object-fit:cover; filter:grayscale(30%) contrast(1.08) brightness(0.85);}
+  .sobre-frame::before, .sobre-frame::after{content:""; position:absolute; width:44px; height:44px; border:1px solid var(--gold); z-index:2;}
+  .sobre-frame::before{top:14px; left:14px; border-right:none; border-bottom:none;}
+  .sobre-frame::after{bottom:14px; right:14px; border-left:none; border-top:none;}
+  .sobre-stats{display:flex; gap:44px; margin-top:40px;}
+  .stat b{display:block; font-family:'Marcellus', serif; font-size:36px; color:var(--gold);}
+  .stat span{font-family:'Barlow Condensed', sans-serif; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ivory-dim);}
+
+  /* ---------- galeria ---------- */
+  .galeria{background:var(--charcoal);}
+  .gal-grid{display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;}
+  .gal-item{
+    aspect-ratio:3/4; background:#0f0d0a; border:1px solid var(--line);
+    position:relative; overflow:hidden; display:flex; align-items:flex-end; cursor:pointer;
+  }
+  .gal-item img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:grayscale(35%) contrast(1.05) brightness(0.85);
+    transition:transform .5s ease, filter .4s ease;
+  }
+  .gal-item:hover img{transform:scale(1.1); filter:grayscale(0%) contrast(1.08) brightness(0.95);}
+  .gal-item span{
+    font-family:'Barlow Condensed', sans-serif; font-size:13px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--ivory); position:relative; z-index:2; padding:18px;
+    transform:translateY(8px); opacity:0.85; transition:transform .3s ease, opacity .3s ease;
+  }
+  .gal-item:hover span{transform:translateY(0); opacity:1; color:var(--gold-bright);}
+  .gal-item::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(11,10,8,0.92) 100%); z-index:1;}
+  .gal-expand{
+    position:absolute; top:14px; right:14px; width:30px; height:30px; border:1px solid rgba(241,233,210,0.4); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; z-index:3; opacity:0; transition:opacity .3s ease, border-color .3s ease;
+  }
+  .gal-item:hover .gal-expand{opacity:1; border-color:var(--gold);}
+  .gal-expand svg{width:13px; height:13px; stroke:var(--ivory);}
+
+  .lightbox{
+    position:fixed; inset:0; z-index:300; background:rgba(6,5,4,0.96);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:opacity .3s ease; padding:40px;
+  }
+  .lightbox.open{opacity:1; pointer-events:auto;}
+  .lightbox img{max-width:min(760px, 90vw); max-height:80vh; object-fit:contain; border:1px solid var(--line);}
+  .lightbox-caption{position:absolute; bottom:44px; left:0; right:0; text-align:center; font-family:'Barlow Condensed', sans-serif; letter-spacing:0.15em; text-transform:uppercase; font-size:13px; color:var(--gold);}
+  .lightbox-close{position:absolute; top:28px; right:32px; width:42px; height:42px; border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:border-color .25s;}
+  .lightbox-close:hover{border-color:var(--gold);}
+  .lightbox-close svg{width:16px; height:16px; stroke:var(--ivory);}
+
+  /* ---------- avaliacoes ---------- */
+  .avaliacoes{background:radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,162,39,0.06), transparent 60%), var(--black);}
+  .avaliacoes .wrap{display:grid; grid-template-columns:repeat(3,1fr); gap:40px;}
+  .review{border-top:1px solid var(--gold); padding-top:26px;}
+  .review .stars{display:flex; gap:3px; margin-bottom:14px;}
+  .review .stars svg{width:15px; height:15px; fill:var(--gold); stroke:none;}
+  .review .quote-mark{font-family:'Marcellus', serif; font-size:44px; color:var(--gold-dim); line-height:0.4; display:block; margin-bottom:6px;}
+  .review p{color:var(--ivory); font-size:19px; font-style:italic;}
+  .review .who{margin-top:20px; display:flex; align-items:center; gap:12px;}
+  .review .avatar{width:34px; height:34px; border-radius:50%; border:1px solid var(--gold-dim); display:flex; align-items:center; justify-content:center; font-family:'Marcellus', serif; font-size:14px; color:var(--gold); flex-shrink:0;}
+  .review .who-name{font-family:'Barlow Condensed', sans-serif; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);}
+
+  /* ---------- agendamento ---------- */
+  .agendar-section{background:var(--charcoal);}
+  .book-wrap{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:64px;
+    align-items:start;
+  }
+  .book-info h2{font-size:clamp(30px,4vw,42px); margin-top:14px;}
+  .book-info p{color:var(--ivory-dim); margin-top:18px; max-width:420px;}
+  .book-perks{margin-top:32px; display:flex; flex-direction:column; gap:16px;}
+  .book-perk{display:flex; align-items:center; gap:14px;}
+  .book-perk svg{width:20px; height:20px; stroke:var(--gold); flex-shrink:0;}
+  .book-perk span{font-family:'Barlow Condensed', sans-serif; letter-spacing:0.04em; color:var(--ivory-dim); font-size:16px;}
+
+  .book-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    padding:38px;
+  }
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block; font-family:'Barlow Condensed', sans-serif; font-size:12.5px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--gold); margin-bottom:9px;
+  }
+  .field input, .field select{
+    width:100%; background:var(--black); border:1px solid var(--line); color:var(--ivory);
+    padding:13px 14px; font-family:'Cormorant Garamond', serif; font-size:17px;
+    transition:border-color .25s;
+  }
+  .field input:focus, .field select:focus{outline:none; border-color:var(--gold);}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  select{appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a227' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:16px; padding-right:36px;}
+  select:disabled{opacity:0.4;}
+  .book-submit{width:100%; margin-top:6px; border:none;}
+  .book-note{font-size:14px; color:var(--ivory-dim); margin-top:14px; text-align:center;}
+  .book-feedback{
+    margin-top:18px; padding:14px 16px; border:1px solid var(--line); font-family:'Barlow Condensed', sans-serif;
+    font-size:14.5px; letter-spacing:0.02em; display:none;
+  }
+  .book-feedback.show{display:block;}
+  .book-feedback.ok{border-color:var(--gold); color:var(--gold-bright);}
+  .book-feedback.err{border-color:#b3543f; color:#e08a6f;}
+  .book-feedback .fb-actions{margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;}
+  .book-feedback .fb-actions a, .book-feedback .fb-actions button{
+    font-family:'Barlow Condensed', sans-serif; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase;
+    border:1px solid var(--gold-dim); color:var(--gold); padding:7px 14px;
+  }
+
+  /* ---------- horario / mapa ---------- */
+  .info .wrap{display:grid; grid-template-columns:1fr 1fr; gap:70px;}
+  .hrs-row{display:flex; justify-content:space-between; padding:16px 0; border-bottom:1px solid var(--line); font-family:'Barlow Condensed', sans-serif;}
+  .hrs-row span:first-child{color:var(--ivory);}
+  .hrs-row span:last-child{color:var(--gold);}
+  .addr-block h3{margin-bottom:18px;}
+  .addr-block .addr-line{display:flex; align-items:center; gap:10px; margin-bottom:8px; color:var(--ivory-dim);}
+  .addr-block .addr-line svg{width:16px; height:16px; stroke:var(--gold); flex-shrink:0;}
+
+  /* ---------- cta final ---------- */
+  .cta-final{
+    text-align:center;
+    background:radial-gradient(ellipse 60% 100% at 50% 100%, rgba(201,162,39,0.16), transparent 60%), var(--black);
+    padding:120px 32px;
+  }
+  .cta-final h2{font-size:clamp(30px,4.5vw,48px); max-width:680px; margin:0 auto 30px;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--black); border-top:1px solid var(--line); padding:50px 32px 30px;}
+  .foot-wrap{max-width:1140px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;}
+  .foot-nav{display:flex; gap:26px; font-family:'Barlow Condensed', sans-serif; font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ivory-dim);}
+  .foot-nav a:hover{color:var(--gold);}
+  .foot-copy{font-family:'Barlow Condensed', sans-serif; font-size:12.5px; color:var(--ivory-dim);}
+  .foot-admin{font-family:'Barlow Condensed', sans-serif; font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:#5f5848; transition:color .25s;}
+  .foot-admin:hover{color:var(--gold);}
+
+  /* ---------- floating action buttons ---------- */
+  .fab-wrap{position:fixed; right:26px; bottom:26px; z-index:150; display:flex; flex-direction:column; align-items:flex-end; gap:14px;}
+  .fab-whatsapp{
+    width:58px; height:58px; border-radius:50%; background:var(--gold); color:var(--black);
+    display:flex; align-items:center; justify-content:center; position:relative;
+    box-shadow:0 8px 26px rgba(0,0,0,0.45); transition:transform .25s ease, background .25s ease;
+  }
+  .fab-whatsapp:hover{transform:scale(1.08); background:var(--gold-bright);}
+  .fab-whatsapp svg{width:26px; height:26px; fill:var(--black); position:relative; z-index:2;}
+  .fab-whatsapp::before{content:""; position:absolute; inset:0; border-radius:50%; border:1px solid var(--gold); animation:pulseRing 2.4s ease-out infinite;}
+  @keyframes pulseRing{0%{transform:scale(1); opacity:0.7;} 100%{transform:scale(1.6); opacity:0;}}
+  .fab-top{
+    width:42px; height:42px; border-radius:50%; background:rgba(23,21,18,0.9); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; opacity:0; transform:translateY(10px);
+    pointer-events:none; transition:opacity .25s ease, transform .25s ease, border-color .25s ease;
+  }
+  .fab-top.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+  .fab-top:hover{border-color:var(--gold);}
+  .fab-top svg{width:16px; height:16px; stroke:var(--gold);}
+
+  /* ---------- admin panel ---------- */
+  .admin-overlay{
+    position:fixed; inset:0; z-index:400; background:rgba(6,5,4,0.94);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+    opacity:0; pointer-events:none; transition:opacity .3s ease;
+  }
+  .admin-overlay.open{opacity:1; pointer-events:auto;}
+  .admin-box{
+    background:var(--panel); border:1px solid var(--line); width:100%; max-width:840px;
+    max-height:86vh; overflow-y:auto; padding:34px;
+    position:relative;
+  }
+  .admin-close{position:absolute; top:20px; right:20px; width:34px; height:34px; border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:border-color .25s;}
+  .admin-close:hover{border-color:var(--gold);}
+  .admin-close svg{width:14px; height:14px; stroke:var(--ivory);}
+  .admin-pin{max-width:280px; margin:20px auto 0;}
+  .admin-pin input{width:100%; text-align:center; letter-spacing:0.5em; font-size:22px;}
+  .admin-list{margin-top:22px; display:flex; flex-direction:column; gap:10px;}
+  .admin-row{
+    display:grid; grid-template-columns:100px 70px 1.3fr 1fr 1fr 40px; gap:12px; align-items:center;
+    border:1px solid var(--line); padding:12px 14px; font-family:'Barlow Condensed', sans-serif; font-size:14.5px;
+  }
+  .admin-row.head{
+    color:var(--gold); text-transform:uppercase; letter-spacing:0.08em; font-size:12px; border:none; padding:0 14px;
+  }
+  .admin-row span.svc{color:var(--gold-bright);}
+  .admin-row button{color:#e08a6f; font-size:18px; line-height:1;}
+  .admin-empty{color:var(--ivory-dim); font-style:italic; margin-top:20px; text-align:center;}
+  .admin-count{font-family:'Barlow Condensed', sans-serif; color:var(--ivory-dim); font-size:13px; margin-top:4px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- scroll reveal ---------- */
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0); transition-delay:var(--d, 0s);}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1 !important; transform:none !important;}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px){
+    .navlinks{display:none;}
+    .nav-cta{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .razor-wrap{height:280px; order:-1;}
+    .sobre .wrap{grid-template-columns:1fr;}
+    .info .wrap{grid-template-columns:1fr; gap:40px;}
+    .menu-list{grid-template-columns:1fr;}
+    .menu-item:nth-last-child(-n+2){border-bottom:1px solid var(--line);}
+    .menu-item:last-child{border-bottom:none;}
+    .menu-top{flex-wrap:wrap;}
+    .leader{display:none;}
+    .gal-grid{grid-template-columns:repeat(2,1fr);}
+    .avaliacoes .wrap{grid-template-columns:1fr; gap:32px;}
+    .book-wrap{grid-template-columns:1fr; gap:40px;}
+    .book-card{padding:26px;}
+    .field-row{grid-template-columns:1fr;}
+    .section{padding:90px 0;}
+    .foot-wrap{flex-direction:column; text-align:center;}
+    .fab-whatsapp{width:52px; height:52px;}
+    .admin-row{grid-template-columns:1fr; text-align:left;}
+    .admin-row.head{display:none;}
+    .admin-row span{display:flex; justify-content:space-between; gap:8px;}
+    .admin-row span::before{content:attr(data-label); color:var(--gold); text-transform:uppercase; font-size:11px; letter-spacing:0.08em;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header id="siteHeader">
+  <div class="nav">
+    <div class="logo"><span class="mark">C</span>Ct <span>CORTES</span></div>
+    <nav class="navlinks">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#agendar">Agendar</a>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-cta" href="#agendar">Agendar</a>
+      <button class="burger" id="burgerBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#servicos">Serviços</a>
+  <a href="#sobre">Sobre</a>
+  <a href="#galeria">Galeria</a>
+  <a href="#agendar">Agendar</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow hero-eyebrow">Barbearia · Est. no bairro</div>
+      <h1>Precisão<br><em>é tradição.</em></h1>
+      <p class="lede">Corte, barba e cuidado sob medida — na Ct CORTES cada detalhe é feito na régua, do primeiro traço ao último toque de navalha.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#agendar">Agendar horário</a>
+        <a class="btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+    <div class="razor-wrap" aria-hidden="true">
+      <svg viewBox="0 0 400 520" fill="none">
+        <line x1="60" y1="460" x2="340" y2="60" stroke="#3a3327" stroke-width="1"/>
+        <path class="razor-line" d="M 70 420 L 250 420 L 330 340 L 330 160 L 250 90 L 130 90"
+          stroke="#c9a227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle class="razor-glint" cx="290" cy="180" r="3" fill="#e6c34a"/>
+        <circle class="razor-glint" style="animation-delay:3.4s" cx="180" cy="410" r="2.4" fill="#e6c34a"/>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Role</span>
+    <div class="line"></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span><em>✦</em> Agendamento online <em>✦</em> Corte na navalha <em>✦</em> Ambiente premium <em>✦</em> Barbeiros certificados <em>✦</em> Produtos profissionais <em>✦</em> Atendimento sem pressa</span>
+    <span><em>✦</em> Agendamento online <em>✦</em> Corte na navalha <em>✦</em> Ambiente premium <em>✦</em> Barbeiros certificados <em>✦</em> Produtos profissionais <em>✦</em> Atendimento sem pressa</span>
+  </div>
+</div>
+
+<div class="stripe-rule"></div>
+
+<section class="section servicos" id="servicos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">O cardápio</div>
+      <h2>Serviços</h2>
+      <p>Cada corte começa com uma conversa. Preços justos, resultado à altura da navalha.</p>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item reveal" style="--d:0.00s">
+        <div class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><line x1="20" y1="4" x2="8.2" y2="15.8"/><line x1="8.2" y1="8.2" x2="20" y2="20"/></svg></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>Corte masculino</h3><span class="leader"></span><span class="menu-price">R$ 45</span></div>
+          <p class="menu-desc">Máquina e tesoura, acabamento na navalha</p>
+        </div>
+      </div>
+      <div class="menu-item reveal" style="--d:0.05s">
+        <div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M4 20 L17 7"/><path d="M17 7 L21 3 L20 7 L17 10 Z"/><path d="M4 20 L8 19 L17 10"/></svg></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>Barba completa</h3><span class="leader"></span><span class="menu-price">R$ 35</span></div>
+          <p class="menu-desc">Toalha quente, navalha e finalização</p>
+        </div>
+      </div>
+      <div class="menu-item reveal" style="--d:0.10s">
+        <div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 3 C7 6 5 10 5 13 A7 7 0 0 0 19 13 C19 10 17 6 12 3 Z"/><path d="M12 8 C10.3 9.3 9.3 11 9.3 12.8 A2.7 2.7 0 0 0 12 15.5"/></svg></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>Corte infantil</h3><span class="leader"></span><span class="menu-price">R$ 35</span></div>
+          <p class="menu-desc">Até 12 anos, com paciência de sobra</p>
+        </div>
+      </div>
+      <div class="menu-item reveal" style="--d:0.15s">
+        <div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M3 14 C6 8 11 7 15 8.5"/><path d="M15 8.5 L21 6 L18.5 10 Z"/></svg></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>Sobrancelha</h3><span class="leader"></span><span class="menu-price">R$ 15</span></div>
+          <p class="menu-desc">Na navalha, sem pinça</p>
+        </div>
+      </div>
+      <div class="menu-item reveal" style="--d:0.20s">
+        <div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 3 C9 7 7.5 10 7.5 13 A4.5 4.5 0 0 0 16.5 13 C16.5 10 15 7 12 3 Z"/></svg></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>Pigmentação de barba</h3><span class="leader"></span><span class="menu-price">R$ 25</span></div>
+          <p class="menu-desc">Cobertura natural de falhas</p>
+        </div>
+      </div>
+      <div class="menu-item reveal" style="--d:0.25s">
+        <div class="menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="9" rx="1.2"/><line x1="6.5" y1="9" x2="6.5" y2="4"/><line x1="10" y1="9" x2="10" y2="3"/><line x1="13.5" y1="9" x2="13.5" y2="4"/><line x1="17" y1="9" x2="17" y2="3.5"/></svg></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>Platinado / coloração</h3><span class="leader"></span><span class="menu-price">R$ 90</span></div>
+          <p class="menu-desc">Visagismo e produtos profissionais</p>
+        </div>
+      </div>
+      <div class="menu-item menu-featured reveal" style="--d:0.30s">
+        <div class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.4"/><circle cx="7" cy="17" r="2.4"/><line x1="18" y1="5" x2="8.7" y2="15.3"/><line x1="8.7" y1="8.7" x2="15" y2="15"/><path d="M15 15 L19 11 L21.5 8.5 L20.5 12.5 Z"/></svg></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>Combo corte + barba</h3><span class="tag">Mais pedido</span><span class="leader"></span><span class="menu-price">R$ 70</span></div>
+          <p class="menu-desc">O ritual completo, de cabo a rabo</p>
+        </div>
+      </div>
+      <div class="menu-item menu-featured reveal" style="--d:0.35s">
+        <div class="menu-icon"><svg viewBox="0 0 24 24"><path d="M12 3 L14.2 9.2 L20.8 9.4 L15.6 13.4 L17.4 19.8 L12 16 L6.6 19.8 L8.4 13.4 L3.2 9.4 L9.8 9.2 Z"/></svg></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>Corte + barba + sobrancelha</h3><span class="tag">Pacote sábado</span><span class="leader"></span><span class="menu-price">R$ 85</span></div>
+          <p class="menu-desc">O pacote completo do sábado</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section sobre" id="sobre">
+  <div class="wrap">
+    <div class="sobre-frame reveal">
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?fm=jpg&q=70&w=600&auto=format&fit=crop" alt="Barbeiro atendendo cliente na cadeira da barbearia" loading="lazy" decoding="async">
+    </div>
+    <div>
+      <div class="eyebrow">Nossa história</div>
+      <h2>Onde a técnica encontra o bairro</h2>
+      <p style="color:var(--ivory-dim); margin-top:20px; max-width:480px;">A Ct CORTES nasceu da ideia simples de que uma boa barbearia é feita de mãos firmes, ouvidos atentos e um ambiente onde todo mundo se sente em casa. Formamos barbeiros, não apenas cortamos cabelo — cada cadeira aqui tem um profissional que entende de proporção, textura e do seu estilo.</p>
+      <div class="sobre-stats reveal">
+        <div class="stat"><b>12</b><span>Anos de bairro</span></div>
+        <div class="stat"><b>4</b><span>Barbeiros</span></div>
+        <div class="stat"><b>+8mil</b><span>Cortes dados</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section galeria" id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Trabalhos recentes</div>
+      <h2>Galeria</h2>
+      <p>Um retrato do que sai da nossa cadeira. Clique em uma foto para ampliar.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="gal-item reveal" style="--d:0.00s" data-full="https://images.unsplash.com/photo-1641318175316-795cd2db99f8?fm=jpg&q=75&w=1000&auto=format&fit=crop" data-caption="Corte na régua">
+        <img src="https://images.unsplash.com/photo-1641318175316-795cd2db99f8?fm=jpg&q=65&w=500&auto=format&fit=crop" alt="Cliente recebendo corte de cabelo na barbearia" loading="lazy" decoding="async">
+        <div class="gal-expand"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></div>
+        <span>Corte na régua</span>
+      </div>
+      <div class="gal-item reveal" style="--d:0.05s" data-full="https://images.unsplash.com/photo-1672642150228-3fcd5826ec26?fm=jpg&q=75&w=1000&auto=format&fit=crop" data-caption="Acabamento a vapor">
+        <img src="https://images.unsplash.com/photo-1672642150228-3fcd5826ec26?fm=jpg&q=65&w=500&auto=format&fit=crop" alt="Barbeiro finalizando corte com toalha quente e vapor" loading="lazy" decoding="async">
+        <div class="gal-expand"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></div>
+        <span>Acabamento a vapor</span>
+      </div>
+      <div class="gal-item reveal" style="--d:0.10s" data-full="https://images.unsplash.com/photo-1731655257703-99d690707781?fm=jpg&q=75&w=1000&auto=format&fit=crop" data-caption="Ferramentas do ofício">
+        <img src="https://images.unsplash.com/photo-1731655257703-99d690707781?fm=jpg&q=65&w=500&auto=format&fit=crop" alt="Tesoura profissional de barbeiro em close-up" loading="lazy" decoding="async">
+        <div class="gal-expand"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></div>
+        <span>Ferramentas do ofício</span>
+      </div>
+      <div class="gal-item reveal" style="--d:0.15s" data-full="https://images.unsplash.com/photo-1758812818698-6ecd792a87da?fm=jpg&q=75&w=1000&auto=format&fit=crop" data-caption="Ambiente clássico">
+        <img src="https://images.unsplash.com/photo-1758812818698-6ecd792a87da?fm=jpg&q=65&w=500&auto=format&fit=crop" alt="Interior clássico de barbearia com cadeiras vintage" loading="lazy" decoding="async">
+        <div class="gal-expand"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></div>
+        <span>Ambiente clássico</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M4 4 L20 20 M20 4 L4 20"/></svg></button>
+  <img id="lightboxImg" src="" alt="" loading="lazy">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<section class="section avaliacoes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Quem já sentou na cadeira</div>
+      <h2>Avaliações</h2>
+    </div>
+    <div class="review reveal" style="--d:0.00s">
+      <span class="quote-mark">&rdquo;</span>
+      <div class="stars">
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+      </div>
+      <p>Melhor barba da cidade, sem exagero. Ambiente ótimo e o atendimento é impecável.</p>
+      <div class="who"><div class="avatar">R</div><div class="who-name">Rafael M.</div></div>
+    </div>
+    <div class="review reveal" style="--d:0.10s">
+      <span class="quote-mark">&rdquo;</span>
+      <div class="stars">
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+      </div>
+      <p>Levo meu filho toda semana. Paciência com criança é algo raro de achar.</p>
+      <div class="who"><div class="avatar">F</div><div class="who-name">Fernanda O.</div></div>
+    </div>
+    <div class="review reveal" style="--d:0.20s">
+      <span class="quote-mark">&rdquo;</span>
+      <div class="stars">
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+        <svg viewBox="0 0 20 20"><path d="M10 1l2.6 5.9 6.4.6-4.8 4.3 1.4 6.3L10 15l-5.6 3.1 1.4-6.3L1 7.5l6.4-.6z"/></svg>
+      </div>
+      <p>Virei cliente fiel depois do primeiro corte. Preço justo, resultado sempre no capricho.</p>
+      <div class="who"><div class="avatar">D</div><div class="who-name">Diego S.</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe-rule"></div>
+
+<section class="section agendar-section" id="agendar">
+  <div class="wrap book-wrap">
+    <div class="book-info reveal">
+      <div class="eyebrow">Reserve sua cadeira</div>
+      <h2>Agende seu horário</h2>
+      <p>Escolha o serviço, o dia e o horário — o barbeiro recebe sua reserva na hora e organiza a agenda do dia.</p>
+      <div class="book-perks">
+        <div class="book-perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Confirmação imediata</span></div>
+        <div class="book-perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M7 3v4M17 3v4M5 6h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/></svg><span>Sem duplo agendamento no mesmo horário</span></div>
+        <div class="book-perk"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Aviso automático para o barbeiro via WhatsApp</span></div>
+      </div>
+    </div>
+
+    <form class="book-card reveal" id="bookForm" style="--d:0.1s">
+      <div class="field">
+        <label for="bkName">Nome completo</label>
+        <input type="text" id="bkName" required placeholder="Seu nome">
+      </div>
+      <div class="field">
+        <label for="bkPhone">WhatsApp</label>
+        <input type="tel" id="bkPhone" required placeholder="(16) 99999-9999">
+      </div>
+      <div class="field">
+        <label for="bkService">Serviço</label>
+        <select id="bkService" required>
+          <option value="" disabled selected>Escolha o serviço</option>
+          <option value="Corte masculino — R$45">Corte masculino — R$ 45</option>
+          <option value="Barba completa — R$35">Barba completa — R$ 35</option>
+          <option value="Combo corte + barba — R$70">Combo corte + barba — R$ 70</option>
+          <option value="Corte infantil — R$35">Corte infantil — R$ 35</option>
+          <option value="Sobrancelha — R$15">Sobrancelha — R$ 15</option>
+          <option value="Pigmentação de barba — R$25">Pigmentação de barba — R$ 25</option>
+          <option value="Platinado / coloração — R$90">Platinado / coloração — R$ 90</option>
+          <option value="Corte + barba + sobrancelha — R$85">Corte + barba + sobrancelha — R$ 85</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="bkDate">Data</label>
+          <input type="date" id="bkDate" required>
+        </div>
+        <div class="field">
+          <label for="bkTime">Horário</label>
+          <select id="bkTime" required disabled>
+            <option value="" disabled selected>Escolha a data</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary book-submit">Confirmar agendamento</button>
+      <p class="book-note">Seg–Sex 09h–20h · Sáb 09h–18h · Fechado aos domingos</p>
+      <div class="book-feedback" id="bookFeedback"></div>
+    </form>
+  </div>
+</section>
+
+<div class="stripe-rule"></div>
+
+<section class="section info" id="horario">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Funcionamento</div>
+      <h3 style="margin:14px 0 20px; font-size:28px;">Horário de atendimento</h3>
+      <div class="hrs-row"><span>Segunda a sexta</span><span>09h — 20h</span></div>
+      <div class="hrs-row"><span>Sábado</span><span>09h — 18h</span></div>
+      <div class="hrs-row"><span>Domingo</span><span>Fechado</span></div>
+    </div>
+    <div class="addr-block reveal" style="--d:0.1s">
+      <div class="eyebrow">Onde estamos</div>
+      <h3 style="margin:14px 0 20px; font-size:28px;">Localização</h3>
+      <div class="addr-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg><span>Rua das Palmeiras, 245 — Centro, São Carlos, SP</span></div>
+      <div class="addr-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c1 .4 2 .6 3 .7a2 2 0 0 1 1.7 2z"/></svg><span>(16) 99123-4567</span></div>
+      <div class="addr-line"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 4l8 9 8-9"/></svg><span>contato@ctcortes.com.br</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final">
+  <div class="eyebrow">Sem fila, sem pressa</div>
+  <h2>Marque seu horário e deixe a navalha fazer o resto.</h2>
+  <a class="btn-primary" href="#agendar">Agendar agora</a>
+</section>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="logo" style="font-size:18px;"><span class="mark" style="width:24px;height:24px;font-size:12px;">C</span>Ct <span>CORTES</span></div>
+    <div class="foot-nav">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#agendar">Agendar</a>
+    </div>
+    <button class="foot-admin" id="adminOpenBtn">Área do barbeiro</button>
+  </div>
+  <div class="foot-wrap" style="margin-top:16px;"><div class="foot-copy">© 2026 Barbearia Ct CORTES. Todos os direitos reservados.</div></div>
+</footer>
+
+<div class="fab-wrap">
+  <button class="fab-top" id="fabTop" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <a class="fab-whatsapp" href="https://wa.me/5516991234567" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp">
+    <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.5.7 4.8 1.9 6.8L3 29l7-2.2a13 13 0 0 0 6 1.4c7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.3 1.3-4-.3-.4a10.1 10.1 0 0 1-1.7-5.4C5.1 9.7 10 4.9 16 4.9s10.9 4.8 10.9 10.6S22 25.7 16 25.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-2.6-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6c0 1.5 1.1 3 1.3 3.2s2.2 3.5 5.4 4.7c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+</div>
+
+<!-- Admin panel: barber-facing view of all bookings -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <button class="admin-close" id="adminCloseBtn" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M4 4 L20 20 M20 4 L4 20"/></svg></button>
+
+    <div id="adminPinScreen">
+      <div class="eyebrow">Acesso restrito</div>
+      <h3 style="margin-top:10px;">Painel do barbeiro</h3>
+      <p style="color:var(--ivory-dim); margin-top:10px;">Digite o PIN para ver os agendamentos.</p>
+      <div class="admin-pin">
+        <input type="password" id="adminPinInput" inputmode="numeric" maxlength="4" placeholder="••••">
+        <button class="btn-primary" id="adminPinSubmit" style="width:100%; margin-top:14px;">Entrar</button>
+        <p style="font-size:13px; color:var(--ivory-dim); margin-top:10px; text-align:center;">PIN padrão: 2026</p>
+      </div>
+    </div>
+
+    <div id="adminListScreen" style="display:none;">
+      <div class="eyebrow">Painel do barbeiro</div>
+      <h3 style="margin-top:10px;">Agendamentos</h3>
+      <div class="admin-count" id="adminCount"></div>
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ---------- header / scroll (throttled via rAF) ---------- */
+  const header = document.getElementById('siteHeader');
+  const progressBar = document.getElementById('progressBar');
+  const fabTop = document.getElementById('fabTop');
+  let scrollTicking = false;
+  function updateOnScroll(){
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 20);
+    fabTop.classList.toggle('show', y > 500);
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (docH > 0 ? (y / docH) * 100 : 0) + '%';
+    scrollTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) { requestAnimationFrame(updateOnScroll); scrollTicking = true; }
+  }, { passive:true });
+  updateOnScroll();
+  fabTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  /* ---------- mobile nav ---------- */
+  const burger = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  function closeMobileNav(){
+    burger.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    mobileNav.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  burger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    burger.classList.toggle('open', isOpen);
+    burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMobileNav));
+
+  /* ---------- scroll reveal ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- stat counters ---------- */
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const raw = el.textContent.trim();
+      const match = raw.match(/[\d.,]+/);
+      if (!match) { counterIO.unobserve(el); return; }
+      const target = parseFloat(match[0].replace(/\./g, '').replace(',', '.'));
+      const prefix = raw.slice(0, match.index);
+      const suffix = raw.slice(match.index + match[0].length);
+      const duration = 1200;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now - start) / duration, 1);
+        const val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = prefix + val + suffix;
+        if (p < 1) requestAnimationFrame(tick); else el.textContent = raw;
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.stat b').forEach(el => counterIO.observe(el));
+
+  /* ---------- gallery lightbox ---------- */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  document.querySelectorAll('.gal-item').forEach(item => {
+    item.addEventListener('click', () => {
+      lightboxImg.src = item.dataset.full;
+      lightboxImg.alt = item.dataset.caption;
+      lightboxCaption.textContent = item.dataset.caption;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox(){ lightbox.classList.remove('open'); document.body.style.overflow = ''; }
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+  /* =========================================================
+     BOOKING SYSTEM
+     Bookings are stored in a single shared key via window.storage
+     so the barber's admin panel (any device) can see every booking
+     made by every client through this page.
+  ========================================================= */
+  const BOOKINGS_KEY = 'ctcortes_bookings_v1';
+  const ADMIN_PIN = '2026';
+
+  async function loadBookings(){
+    try{
+      const res = await window.storage.get(BOOKINGS_KEY, true);
+      if (!res || !res.value) return [];
+      const parsed = JSON.parse(res.value);
+      return Array.isArray(parsed) ? parsed : [];
+    }catch(e){
+      return [];
+    }
+  }
+  async function saveBookings(list){
+    try{
+      await window.storage.set(BOOKINGS_KEY, JSON.stringify(list), true);
+      return true;
+    }catch(e){
+      return false;
+    }
+  }
+
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function todayStr(){
+    const d = new Date();
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+  }
+  function dateInfo(dateStr){
+    // dateStr = "YYYY-MM-DD" -> local weekday without TZ shift issues
+    const [y,m,d] = dateStr.split('-').map(Number);
+    const dt = new Date(y, m-1, d);
+    return { weekday: dt.getDay(), dt };
+  }
+  function generateSlots(dateStr){
+    if (!dateStr) return [];
+    const { weekday } = dateInfo(dateStr);
+    if (weekday === 0) return []; // domingo fechado
+    let startMin = 9*60, endMin = (weekday === 6) ? 18*60 : 20*60;
+    const step = 30;
+    const slots = [];
+    const isToday = dateStr === todayStr();
+    const now = new Date();
+    const nowMin = now.getHours()*60 + now.getMinutes();
+    for (let t = startMin; t <= endMin - step; t += step){
+      if (isToday && t <= nowMin + 15) continue; // pelo menos 15min de antecedência
+      slots.push(pad(Math.floor(t/60)) + ':' + pad(t%60));
+    }
+    return slots;
+  }
+
+  const bkDate = document.getElementById('bkDate');
+  const bkTime = document.getElementById('bkTime');
+  bkDate.min = todayStr();
+
+  async function refreshTimeOptions(){
+    const dateStr = bkDate.value;
+    bkTime.innerHTML = '';
+    if (!dateStr){
+      bkTime.disabled = true;
+      const opt = document.createElement('option');
+      opt.textContent = 'Escolha a data'; opt.disabled = true; opt.selected = true;
+      bkTime.appendChild(opt);
+      return;
+    }
+    const { weekday } = dateInfo(dateStr);
+    if (weekday === 0){
+      bkTime.disabled = true;
+      const opt = document.createElement('option');
+      opt.textContent = 'Fechado aos domingos'; opt.disabled = true; opt.selected = true;
+      bkTime.appendChild(opt);
+      return;
+    }
+    const allSlots = generateSlots(dateStr);
+    const bookings = await loadBookings();
+    const takenSet = new Set(bookings.filter(b => b.date === dateStr && b.status !== 'cancelado').map(b => b.time));
+    const freeSlots = allSlots.filter(s => !takenSet.has(s));
+
+    if (freeSlots.length === 0){
+      bkTime.disabled = true;
+      const opt = document.createElement('option');
+      opt.textContent = 'Sem horários disponíveis'; opt.disabled = true; opt.selected = true;
+      bkTime.appendChild(opt);
+      return;
+    }
+    bkTime.disabled = false;
+    const placeholder = document.createElement('option');
+    placeholder.textContent = 'Escolha o horário'; placeholder.disabled = true; placeholder.selected = true; placeholder.value = '';
+    bkTime.appendChild(placeholder);
+    freeSlots.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s; opt.textContent = s;
+      bkTime.appendChild(opt);
+    });
+  }
+  bkDate.addEventListener('change', refreshTimeOptions);
+  refreshTimeOptions();
+
+  const bookForm = document.getElementById('bookForm');
+  const bookFeedback = document.getElementById('bookFeedback');
+
+  function showFeedback(kind, html){
+    bookFeedback.className = 'book-feedback show ' + kind;
+    bookFeedback.innerHTML = html;
+  }
+
+  bookForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('bkName').value.trim();
+    const phone = document.getElementById('bkPhone').value.trim();
+    const service = document.getElementById('bkService').value;
+    const date = bkDate.value;
+    const time = bkTime.value;
+
+    if (!name || !phone || !service || !date || !time){
+      showFeedback('err', 'Preencha todos os campos para confirmar o agendamento.');
+      return;
+    }
+
+    const submitBtn = bookForm.querySelector('.book-submit');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Confirmando…';
+
+    const bookings = await loadBookings();
+    const conflict = bookings.some(b => b.date === date && b.time === time && b.status !== 'cancelado');
+    if (conflict){
+      showFeedback('err', 'Esse horário acabou de ser reservado por outra pessoa. Escolha outro.');
+      await refreshTimeOptions();
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Confirmar agendamento';
+      return;
+    }
+
+    const booking = {
+      id: 'b' + Date.now() + Math.random().toString(36).slice(2,7),
+      name, phone, service, date, time,
+      status: 'confirmado',
+      createdAt: new Date().toISOString()
+    };
+    bookings.push(booking);
+    const ok = await saveBookings(bookings);
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Confirmar agendamento';
+
+    if (!ok){
+      showFeedback('err', 'Não foi possível salvar o agendamento agora. Tente novamente ou fale pelo WhatsApp.');
+      return;
+    }
+
+    const [yy,mm,dd] = date.split('-');
+    const dateBR = dd + '/' + mm + '/' + yy;
+    const waText = encodeURIComponent(
+      'Olá! Confirmando meu agendamento na Ct CORTES:\n' +
+      'Nome: ' + name + '\nServiço: ' + service + '\nData: ' + dateBR + '\nHorário: ' + time
+    );
+    showFeedback('ok',
+      'Agendamento confirmado para <strong>' + dateBR + ' às ' + time + '</strong>. ' +
+      'O barbeiro já pode ver sua reserva no painel.' +
+      '<div class="fb-actions">' +
+      '<a href="https://wa.me/5516991234567?text=' + waText + '" target="_blank" rel="noopener">Avisar no WhatsApp</a>' +
+      '</div>'
+    );
+    bookForm.reset();
+    bkDate.min = todayStr();
+    await refreshTimeOptions();
+  });
+
+  /* ---------- admin panel ---------- */
+  const adminOverlay = document.getElementById('adminOverlay');
+  const adminOpenBtn = document.getElementById('adminOpenBtn');
+  const adminCloseBtn = document.getElementById('adminCloseBtn');
+  const adminPinScreen = document.getElementById('adminPinScreen');
+  const adminListScreen = document.getElementById('adminListScreen');
+  const adminPinInput = document.getElementById('adminPinInput');
+  const adminPinSubmit = document.getElementById('adminPinSubmit');
+  const adminList = document.getElementById('adminList');
+  const adminCount = document.getElementById('adminCount');
+
+  function openAdmin(){
+    adminOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    adminPinScreen.style.display = 'block';
+    adminListScreen.style.display = 'none';
+    adminPinInput.value = '';
+    setTimeout(() => adminPinInput.focus(), 100);
+  }
+  function closeAdmin(){
+    adminOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  adminOpenBtn.addEventListener('click', openAdmin);
+  adminCloseBtn.addEventListener('click', closeAdmin);
+  adminOverlay.addEventListener('click', (e) => { if (e.target === adminOverlay) closeAdmin(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape'){ closeAdmin(); closeLightbox(); closeMobileNav(); } });
+
+  async function renderAdminList(){
+    const bookings = await loadBookings();
+    const active = bookings.filter(b => b.status !== 'cancelado');
+    active.sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
+    adminCount.textContent = active.length + (active.length === 1 ? ' agendamento' : ' agendamentos');
+    adminList.innerHTML = '';
+
+    if (active.length === 0){
+      adminList.innerHTML = '<div class="admin-empty">Nenhum agendamento ainda.</div>';
+      return;
+    }
+
+    const head = document.createElement('div');
+    head.className = 'admin-row head';
+    head.innerHTML = '<span>Data</span><span>Hora</span><span>Cliente</span><span>Serviço</span><span>WhatsApp</span><span></span>';
+    adminList.appendChild(head);
+
+    active.forEach(b => {
+      const [yy,mm,dd] = b.date.split('-');
+      const row = document.createElement('div');
+      row.className = 'admin-row';
+      row.innerHTML =
+        '<span data-label="Data">' + dd + '/' + mm + '</span>' +
+        '<span data-label="Hora">' + b.time + '</span>' +
+        '<span data-label="Cliente">' + b.name + '</span>' +
+        '<span class="svc" data-label="Serviço">' + b.service + '</span>' +
+        '<span data-label="WhatsApp">' + b.phone + '</span>' +
+        '<span></span>';
+      const cancelBtn = document.createElement('button');
+      cancelBtn.textContent = '✕';
+      cancelBtn.title = 'Cancelar agendamento';
+      cancelBtn.addEventListener('click', async () => {
+        b.status = 'cancelado';
+        await saveBookings(bookings);
+        renderAdminList();
+        refreshTimeOptions();
+      });
+      row.lastElementChild.appendChild(cancelBtn);
+      adminList.appendChild(row);
+    });
+  }
+
+  async function tryAdminLogin(){
+    if (adminPinInput.value === ADMIN_PIN){
+      adminPinScreen.style.display = 'none';
+      adminListScreen.style.display = 'block';
+      await renderAdminList();
+    } else {
+      adminPinInput.style.borderColor = '#b3543f';
+      adminPinInput.value = '';
+      adminPinInput.placeholder = 'PIN incorreto';
+      setTimeout(() => { adminPinInput.style.borderColor = ''; adminPinInput.placeholder = '••••'; }, 1200);
+    }
+  }
+  adminPinSubmit.addEventListener('click', tryAdminLogin);
+  adminPinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryAdminLogin(); });
+</script>
+</body>
+</html>
